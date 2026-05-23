@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Kaushal | Terminal Portfolio</title>
+
+    <link rel="icon" href="favicon.ico">
+
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="layout">
+        <!-- Terminal -->
+        <div class="terminal">
+            <div class="terminal-header">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+                <span class="title">kaushal@portfolio:~</span>
+            </div>
+
+            <div class="output" id="output">
+                <pre class="logo">
+ _  __    _    _   _ ____  _   _    _    _
+| |/ /   / \  | | | / ___|| | | |  / \  | |
+| ' /   / _ \ | | | \___ \| |_| | / _ \ | |
+| . \  / ___ \| |_| |___) |  _  |/ ___ \| |__
+|_|\_\/_/   \_\____/|____/|_| |_/_/   \_\____|
+                </pre>
+            </div>
+
+            <div class="input-line">
+                <span class="prompt">&gt;</span>
+                <input type="text" id="command" autocomplete="off" autofocus />
+                <span class="cursor">█</span>
+            </div>
+        </div>
+
+        <!-- Robot Side Panel -->
+        <div class="side-panel">
+            <div class="robot">
+                <div class="head">
+                    <div class="eye left-eye"></div>
+                    <div class="eye right-eye"></div>
+                </div>
+                <div class="body"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
