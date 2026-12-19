@@ -1187,7 +1187,7 @@ body::after {
 
 .terminal-link {
     color: var(--secondary);
-    text-decoration: underline;
+    text-decoration: none;
     text-underline-offset: 3px;
     transition: color 0.2s ease, text-shadow 0.2s ease;
 }
@@ -1944,7 +1944,7 @@ body::after {
 .about-header h2 {
     font-size: clamp(2.4rem, 4.5vw, 4.2rem);
     line-height: 1.1;
-    color: #ffffff;
+    color: #00EAFF;
     letter-spacing: 5px;
     margin-bottom: 20px;
     text-shadow: 0 0 25px rgba(0, 255, 156, 0.25);
