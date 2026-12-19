@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Reference-Based Object Detection — a computer vision project combining YOLO candidate localization with CLIP visual similarity matching.">
+    <meta name="theme-color" content="#020508">
+    <title>Reference-Based Object Detection | Kaushal OS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Reuse the portfolio's existing global and project detail stylesheets. -->
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../project-details.css">
+</head>
+<body class="project-page">
+
+    <div class="project-progress" id="project-progress"></div>
+
+    <header class="project-nav">
+        <a class="project-brand" href="../index.html">KAUSHAL OS <span>v4.0</span></a>
+        <a class="back-link" href="../index.html">
+            <span aria-hidden="true">←</span> BACK TO PORTFOLIO
+        </a>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="project-hero">
+            <div class="project-hero-inner">
+                <div class="eyebrow"><span class="status-dot"></span> PROJECT MODULE / 02</div>
+                <div class="project-kicker">COMPUTER VISION · OBJECT LOCALIZATION · VISUAL SIMILARITY</div>
+                <h1>Reference-Based <span>Object Detection</span></h1>
+                <p class="project-lead">
+                    A reference-driven computer vision system that finds objects in a scene
+                    by comparing their visual appearance with a user-provided reference image.
+                    It combines YOLO for candidate localization with CLIP embeddings and
+                    cosine similarity for reference matching.
+                </p>
+
+                <div class="project-tags" aria-label="Technologies">
+                    <span>Python</span><span>YOLO</span><span>CLIP</span>
+                    <span>PyTorch</span><span>OpenCV</span><span>NumPy</span>
+                </div>
+
+                <div class="project-actions">
+                    <a class="project-button primary" href="https://github.com/Nikk-hub-code/reference-object-detection" target="_blank" rel="noopener noreferrer">
+                        VIEW SOURCE CODE <span aria-hidden="true">↗</span>
+                    </a>
+                    <a class="project-button secondary" href="#architecture">
+                        VIEW ARCHITECTURE <span aria-hidden="true">↓</span>
+                    </a>
+                </div>
+
+                <div class="project-meta">
+                    <div><span class="meta-label">PROJECT TYPE</span><strong>Computer Vision Application</strong></div>
+                    <div><span class="meta-label">CORE APPROACH</span><strong>Reference-Based Visual Matching</strong></div>
+                    <div><span class="meta-label">MATCHING METHOD</span><strong>CLIP + Cosine Similarity</strong></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- OVERVIEW -->
+        <section class="project-section" id="overview">
+            <div class="section-heading">
+                <span class="section-index">01 / OVERVIEW</span>
+                <h2>Find objects by <span>visual reference.</span></h2>
+            </div>
+            <div class="overview-grid">
+                <div class="section-copy">
+                    <p>
+                        Reference-Based Object Detection takes two inputs: a reference image
+                        containing the object of interest and a scene image that may contain
+                        several objects. The system searches the scene for candidate regions
+                        that visually resemble the reference.
+                    </p>
+                    <p>
+                        YOLO first proposes object locations in the scene. Each candidate
+                        region is cropped and passed through CLIP to obtain a visual embedding.
+                        The reference image is embedded using the same encoder, and cosine
+                        similarity is used to compare the reference against each candidate.
+                    </p>
+                    <p>
+                        Candidates that meet the configured similarity threshold are treated
+                        as matches. OpenCV then draws bounding boxes and similarity scores
+                        on the output image.
+                    </p>
+                </div>
+                <aside class="highlight-panel">
+                    <div class="panel-label">CORE OBJECTIVE</div>
+                    <h3>Separate object localization from reference-based matching.</h3>
+                    <p>
+                        Use a visual reference to rank and filter detected candidate regions
+                        instead of hardcoding a particular object name in the matching logic.
+                    </p>
+                    <div class="panel-divider"></div>
+                    <div class="panel-stat"><strong>0.76</strong><span>Current configured similarity threshold</span></div>
+                    <div class="panel-stat"><strong>2</strong><span>Inputs: reference image and scene image</span></div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- PROBLEM -->
+        <section class="project-section" id="problem">
+            <div class="section-heading">
+                <span class="section-index">02 / PROBLEM & APPROACH</span>
+                <h2>From fixed labels to <span>visual matching.</span></h2>
+            </div>
+            <div class="problem-grid">
+                <article class="detail-card">
+                    <div class="card-number">01</div>
+                    <h3>The challenge</h3>
+                    <p>
+                        A conventional detection result identifies objects using the detector's
+                        trained category labels. But a user may want to locate the object that
+                        looks like a supplied reference, rather than specify a class name in code.
+                    </p>
+                </article>
+                <article class="detail-card">
+                    <div class="card-number">02</div>
+                    <h3>The approach</h3>
+                    <p>
+                        Use YOLO to generate candidate bounding boxes, then use CLIP image
+                        embeddings to compare each candidate crop with the reference image.
+                        Similarity thresholding determines which candidates are retained.
+                    </p>
+                </article>
+                <article class="detail-card">
+                    <div class="card-number">03</div>
+                    <h3>The outcome</h3>
+                    <p>
+                        The system produces an annotated scene image showing candidate regions
+                        that pass the reference-similarity threshold, along with their
+                        similarity scores.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ARCHITECTURE -->
+        <section class="project-section" id="architecture">
+            <div class="section-heading">
+                <span class="section-index">03 / SYSTEM ARCHITECTURE</span>
+                <h2>Two models. A <span>matching pipeline.</span></h2>
+                <p class="section-intro">
+                    YOLO and CLIP have separate responsibilities: YOLO proposes where objects
+                    may be, while CLIP compares the visual content of those candidate regions
+                    with the reference image.
+                </p>
+            </div>
+
+            <div class="architecture-panel">
+                <div class="architecture-title">REFERENCE-BASED DETECTION / HIGH-LEVEL FLOW</div>
+                <div class="architecture-flow">
+                    <div class="flow-column">
+                        <div class="flow-label">REFERENCE IMAGE</div>
+                        <div class="flow-node">User Reference Image</div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-node">CLIP Image Encoder <small>Visual representation</small></div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-node accent-node">Reference Embedding <small>Feature vector</small></div>
+                    </div>
+
+                    <div class="architecture-bridge">
+                        <span>COMPARE</span>
+                        <b>⇄</b>
+                        <span>COSINE SIMILARITY</span>
+                    </div>
+
+                    <div class="flow-column">
+                        <div class="flow-label">SCENE IMAGE</div>
+                        <div class="flow-node">Input Scene Image</div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-node">YOLO Detector <small>Candidate bounding boxes</small></div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-node">Crop Candidate Regions <small>One crop per detection</small></div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-node">CLIP Image Encoder <small>Candidate embeddings</small></div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-node accent-node">Threshold Filtering <small>Keep qualifying matches</small></div>
+                    </div>
+                </div>
+                <div class="architecture-note">
+                    <strong>Final output:</strong> OpenCV visualizes accepted matches with
+                    bounding boxes and similarity scores. The diagram is a simplified
+                    representation of the implemented processing flow.
+                </div>
+            </div>
+        </section>
+
+        <!-- WORKFLOW -->
+        <section class="project-section" id="workflow">
+            <div class="section-heading">
+                <span class="section-index">04 / IMPLEMENTATION</span>
+                <h2>How the pipeline <span>works.</span></h2>
+            </div>
+
+            <div class="workflow-block">
+                <div class="workflow-heading">
+                    <span class="workflow-badge">PIPELINE</span>
+                    <div>
+                        <h3>Reference-based matching</h3>
+                        <p>Localize scene candidates and compare their visual features.</p>
+                    </div>
+                </div>
+                <ol class="step-list">
+                    <li>
+                        <span class="step-count">01</span>
+                        <div>
+                            <h4>Load the reference and scene images</h4>
+                            <p>The reference image represents the visual target. The scene image is the larger image in which matching candidates are searched for.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="step-count">02</span>
+                        <div>
+                            <h4>Encode the reference with CLIP</h4>
+                            <p>The CLIP encoder converts the reference image into a feature embedding that represents its visual content.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="step-count">03</span>
+                        <div>
+                            <h4>Generate candidate regions with YOLO</h4>
+                            <p>YOLO processes the scene image and returns candidate object detections with bounding-box coordinates.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="step-count">04</span>
+                        <div>
+                            <h4>Crop and encode each candidate</h4>
+                            <p>Each detected region is cropped from the scene and passed through CLIP to generate an embedding in the same feature space as the reference.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="step-count">05</span>
+                        <div>
+                            <h4>Calculate cosine similarity</h4>
+                            <p>The system compares the reference embedding with each candidate embedding. Higher cosine similarity indicates greater visual embedding similarity.</p>
+                            <div class="formula-panel">
+                                <span class="meta-label">COSINE SIMILARITY</span>
+                                <code>similarity(A, B) = (A · B) / (||A|| × ||B||)</code>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="step-count">06</span>
+                        <div>
+                            <h4>Filter candidates using a threshold</h4>
+                            <p>A candidate is retained when its similarity score is greater than or equal to <code>SIMILARITY_THRESHOLD</code>, currently configured as <code>0.76</code>.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="step-count">07</span>
+                        <div>
+                            <h4>Visualize the matching regions</h4>
+                            <p>OpenCV draws bounding boxes and similarity labels for accepted candidates and saves the annotated result image.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- DESIGN DECISIONS -->
+        <section class="project-section" id="decisions">
+            <div class="section-heading">
+                <span class="section-index">05 / ENGINEERING DECISIONS</span>
+                <h2>Why this <span>design?</span></h2>
+            </div>
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <span>01</span>
+                    <h3>YOLO for localization</h3>
+                    <p>YOLO provides candidate bounding boxes, avoiding the need to compare the reference against every possible image region manually.</p>
+                </article>
+                <article class="feature-card">
+                    <span>02</span>
+                    <h3>CLIP for visual representation</h3>
+                    <p>CLIP maps images into an embedding space, allowing the reference and candidate crops to be compared numerically.</p>
+                </article>
+                <article class="feature-card">
+                    <span>03</span>
+                    <h3>Cosine similarity</h3>
+                    <p>Cosine similarity measures the directional similarity between two embeddings and provides a score for ranking candidate matches.</p>
+                </article>
+                <article class="feature-card">
+                    <span>04</span>
+                    <h3>Threshold-based filtering</h3>
+                    <p>A configurable threshold controls which candidate scores are accepted, making the precision-recall trade-off adjustable.</p>
+                </article>
+                <article class="feature-card">
+                    <span>05</span>
+                    <h3>Separate responsibilities</h3>
+                    <p>Detection, embedding, similarity calculation, image utilities, and visualization are separated into distinct modules.</p>
+                </article>
+                <article class="feature-card">
+                    <span>06</span>
+                    <h3>Visual output</h3>
+                    <p>Annotated bounding boxes and similarity labels make the selected regions easier to inspect and debug.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- IMPORTANT LIMITATION -->
+        <section class="project-section" id="scope">
+            <div class="section-heading">
+                <span class="section-index">06 / MODEL SCOPE</span>
+                <h2>What the system <span>does — and doesn't.</span></h2>
+            </div>
+            <div class="overview-grid">
+                <div class="section-copy">
+                    <p>
+                        The matching stage does not hardcode a particular class name such as
+                        <code>apple</code>. It compares candidate image embeddings against the
+                        supplied reference embedding. This means the matching logic is driven
+                        by visual similarity rather than a manually selected label.
+                    </p>
+                    <p>
+                        However, the current candidate-generation stage still depends on
+                        YOLO's pretrained detection categories. Therefore, the complete
+                        pipeline is <strong>not fully class-agnostic or open-vocabulary</strong>:
+                        if YOLO does not propose a region, the CLIP matching stage cannot
+                        evaluate that region.
+                    </p>
+                    <p>
+                        CLIP similarity is also not a probability or proof that two regions
+                        contain the exact same object. It is a measure of similarity between
+                        their learned visual representations and must be interpreted with
+                        appropriate evaluation data.
+                    </p>
+                </div>
+                <aside class="highlight-panel">
+                    <div class="panel-label">KEY DESIGN DISTINCTION</div>
+                    <h3>YOLO proposes candidates. CLIP evaluates visual resemblance.</h3>
+                    <p>
+                        Removing a hardcoded class-name check improves reference-driven
+                        matching, but it does not remove the detector's category limitations.
+                    </p>
+                    <div class="panel-divider"></div>
+                    <div class="panel-stat"><strong>YOLO</strong><span>Candidate localization</span></div>
+                    <div class="panel-stat"><strong>CLIP</strong><span>Reference-to-candidate comparison</span></div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- TECH STACK -->
+        <section class="project-section" id="tech-stack">
+            <div class="section-heading">
+                <span class="section-index">07 / TECHNOLOGY</span>
+                <h2>Technology <span>stack.</span></h2>
+            </div>
+            <div class="tech-table-wrap">
+                <table class="tech-table">
+                    <thead>
+                        <tr><th>COMPONENT</th><th>TECHNOLOGY</th><th>ROLE IN THE SYSTEM</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Programming language</td><td>Python</td><td>Pipeline orchestration and application logic</td></tr>
+                        <tr><td>Object detection</td><td>YOLO</td><td>Candidate object localization and bounding boxes</td></tr>
+                        <tr><td>Visual encoder</td><td>CLIP</td><td>Generate embeddings for the reference and candidate crops</td></tr>
+                        <tr><td>Deep learning</td><td>PyTorch</td><td>Model inference and tensor operations</td></tr>
+                        <tr><td>Image processing</td><td>OpenCV</td><td>Image loading, cropping, bounding boxes, and result visualization</td></tr>
+                        <tr><td>Numerical operations</td><td>NumPy</td><td>Embedding and similarity-related numerical operations</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- CODEBASE -->
+        <section class="project-section" id="structure">
+            <div class="section-heading">
+                <span class="section-index">08 / CODEBASE</span>
+                <h2>Project <span>structure.</span></h2>
+                <p class="section-intro">
+                    The backend separates detection, visual encoding, similarity logic,
+                    image utilities, and visualization.
+                </p>
+            </div>
+            <pre class="tree-block"><code>Reference-Object-Detection/
+└── backend/
+    ├── app/
+    │   └── vision/
+    │       └── visualizer.py
+    ├── detector/
+    │   ├── clip_encoder.py
+    │   ├── yolo_detector.py
+    │   └── similarity.py
+    ├── utils/
+    │   └── image_utils.py
+    ├── tests/
+    │   └── test_pipeline.py
+    ├── test_images/
+    │   ├── apple.png
+    │   └── fruits.png
+    └── outputs/
+        └── result.jpg</code></pre>
+        </section>
+
+        <!-- TESTING -->
+        <section class="project-section" id="testing">
+            <div class="section-heading">
+                <span class="section-index">09 / TESTING</span>
+                <h2>Pipeline <span>validation.</span></h2>
+            </div>
+            <div class="testing-grid">
+                <div class="section-copy">
+                    <p>
+                        The integration test exercises the reference-to-scene workflow:
+                        loading the images, generating candidate detections, encoding
+                        candidate crops, calculating similarity scores, applying the
+                        threshold, and producing the annotated output.
+                    </p>
+                    <p>
+                        In the documented sample run, candidate scores below the configured
+                        threshold were filtered out while qualifying candidates were retained.
+                        This illustrates why the threshold affects the balance between
+                        accepting relevant matches and rejecting visually dissimilar regions.
+                    </p>
+                </div>
+                <div class="command-panel">
+                    <div class="command-panel-title"><span></span><span></span><span></span> TEST COMMAND</div>
+                    <code>python -m tests.test_pipeline</code>
+                    <p>Run from the backend directory. The annotated image is written to <code>outputs/result.jpg</code>.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SETUP -->
+        <section class="project-section" id="setup">
+            <div class="section-heading">
+                <span class="section-index">10 / GET STARTED</span>
+                <h2>Run it <span>locally.</span></h2>
+            </div>
+            <div class="setup-panel">
+                <div class="setup-step">
+                    <span>01</span>
+                    <div>
+                        <h3>Open the backend directory</h3>
+                        <pre><code>cd Reference-Object-Detection\backend</code></pre>
+                    </div>
+                </div>
+                <div class="setup-step">
+                    <span>02</span>
+                    <div>
+                        <h3>Create and activate a virtual environment</h3>
+                        <pre><code>python -m venv venv
+.\venv\Scripts\Activate.ps1</code></pre>
+                    </div>
+                </div>
+                <div class="setup-step">
+                    <span>03</span>
+                    <div>
+                        <h3>Install project dependencies</h3>
+                        <pre><code>pip install -r requirements.txt</code></pre>
+                        <p class="setup-warning">If the repository does not include a requirements file, install the dependencies listed in its project documentation.</p>
+                    </div>
+                </div>
+                <div class="setup-step">
+                    <span>04</span>
+                    <div>
+                        <h3>Run the pipeline test</h3>
+                        <pre><code>python -m tests.test_pipeline</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LIMITATIONS & ROADMAP -->
+        <section class="project-section" id="limitations">
+            <div class="section-heading">
+                <span class="section-index">11 / ENGINEERING NOTES</span>
+                <h2>Limitations & <span>next steps.</span></h2>
+            </div>
+            <div class="two-column-notes">
+                <div class="notes-column">
+                    <h3>CURRENT LIMITATIONS</h3>
+                    <ul>
+                        <li>Candidate generation depends on the categories recognized by the current YOLO model.</li>
+                        <li>Objects missed by YOLO cannot be evaluated by the CLIP matching stage.</li>
+                        <li>CLIP similarity scores are not calibrated probabilities or guarantees of object identity.</li>
+                        <li>Results depend on crop quality, image conditions, visual ambiguity, and the selected threshold.</li>
+                        <li>The current workflow uses a single reference image per matching run.</li>
+                    </ul>
+                </div>
+                <div class="notes-column future-column">
+                    <h3>FUTURE IMPROVEMENTS</h3>
+                    <ul>
+                        <li>Explore open-vocabulary candidate detection with models such as Grounding DINO or OWL-ViT.</li>
+                        <li>Add support for multiple reference images.</li>
+                        <li>Investigate segmentation-based candidate regions with models such as SAM.</li>
+                        <li>Store and retrieve visual embeddings using FAISS.</li>
+                        <li>Add webcam input and object tracking.</li>
+                        <li>Evaluate precision, recall, and F1-score on a labeled dataset.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- OUTRO -->
+        <section class="project-outro">
+            <div class="eyebrow"><span class="status-dot"></span> MODULE DOCUMENTATION COMPLETE</div>
+            <h2>Matching through <span>visual understanding.</span></h2>
+            <p>
+                This project demonstrates a practical computer vision workflow that combines
+                object localization with image embeddings and similarity-based matching.
+                It also highlights an important model-design distinction: reference-driven
+                matching can reduce hardcoded class dependence, while candidate detection
+                remains constrained by the detector's capabilities.
+            </p>
+            <div class="project-actions centered-actions">
+                <a class="project-button primary" target="_blank" href="https://github.com/Nikk-hub-code/reference-object-detection">VIEW ON GITHUB ↗</a>
+                <a class="project-button secondary" href="../index.html">← BACK TO PORTFOLIO</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="project-footer">
+        <span>KAUSHAL OS v4.0</span>
+        <span>REFERENCE-BASED OBJECT DETECTION / PROJECT MODULE 02</span>
+        <a href="../index.html">RETURN TO HOME ↑</a>
+    </footer>
+
+    <script>
+        // Lightweight reading progress indicator.
+        const progress = document.getElementById("project-progress");
+
+        window.addEventListener("scroll", () => {
+            const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+            const percent = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+            progress.style.width = `${percent}%`;
+        }, { passive: true });
+
+        // Preserve normal browser scroll restoration when returning to the portfolio.
+        if ("scrollRestoration" in history) {
+            history.scrollRestoration = "auto";
+        }
+    </script>
+</body>
+</html>

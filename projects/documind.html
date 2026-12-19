@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DocuMind — an AI-powered document intelligence system built with Retrieval-Augmented Generation, semantic search, FAISS, Sentence Transformers, and Gemini.">
+    <meta name="theme-color" content="#020508">
+    <title>DocuMind | Kaushal OS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Reuse the portfolio's existing global stylesheet. -->
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../project-details.css">
+</head>
+<body class="project-page">
+
+    <div class="project-progress" id="project-progress"></div>
+
+    <header class="project-nav">
+        <a class="project-brand" href="../index.html">KAUSHAL OS <span>v4.0</span></a>
+        <a class="back-link" href="../index.html">
+            <span aria-hidden="true">←</span> BACK TO PORTFOLIO
+        </a>
+    </header>
+
+    <main>
+        <section class="project-hero">
+            <div class="project-hero-inner">
+                <div class="eyebrow"><span class="status-dot"></span> PROJECT MODULE / 01</div>
+                <div class="project-kicker">GENERATIVE AI · DOCUMENT INTELLIGENCE · RAG</div>
+                <h1>Docu<span>Mind</span></h1>
+                <p class="project-lead">
+                    An AI-powered document intelligence system that transforms static PDF files
+                    into searchable knowledge sources and answers natural-language questions
+                    using Retrieval-Augmented Generation.
+                </p>
+
+                <div class="project-tags" aria-label="Technologies">
+                    <span>Python</span><span>Streamlit</span><span>RAG</span>
+                    <span>FAISS</span><span>Gemini API</span><span>Sentence Transformers</span>
+                </div>
+
+                <div class="project-actions">
+                    <a class="project-button primary" href="https://github.com/Nikk-hub-code/DocuMind" target="_blank" rel="noopener noreferrer">
+                        VIEW SOURCE CODE <span aria-hidden="true">↗</span>
+                    </a>
+                    <a class="project-button secondary" href="#architecture">EXPLORE ARCHITECTURE <span aria-hidden="true">↓</span></a>
+                </div>
+
+                <div class="project-meta">
+                    <div><span class="meta-label">PROJECT TYPE</span><strong>AI / GenAI Application</strong></div>
+                    <div><span class="meta-label">CORE APPROACH</span><strong>Retrieval-Augmented Generation</strong></div>
+                    <div><span class="meta-label">STORAGE</span><strong>Local Persistent Vector Store</strong></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="project-section" id="overview">
+            <div class="section-heading">
+                <span class="section-index">01 / OVERVIEW</span>
+                <h2>Turning documents into <span>knowledge.</span></h2>
+            </div>
+            <div class="overview-grid">
+                <div class="section-copy">
+                    <p>
+                        DocuMind is a Retrieval-Augmented Generation (RAG) based application
+                        that allows users to upload PDF documents, search their contents
+                        semantically, and ask questions in natural language.
+                    </p>
+                    <p>
+                        Instead of relying only on an LLM's pre-trained knowledge, DocuMind
+                        first retrieves relevant passages from the user's own documents.
+                        Those passages are then supplied as context to Google Gemini, helping
+                        the model generate answers grounded in the uploaded material.
+                    </p>
+                    <p>
+                        The system brings together document parsing, overlapping text chunks,
+                        vector embeddings, similarity-based retrieval, and LLM generation
+                        in one workflow.
+                    </p>
+                </div>
+                <aside class="highlight-panel">
+                    <div class="panel-label">CORE OBJECTIVE</div>
+                    <h3>Ask questions. Retrieve evidence. Generate grounded answers.</h3>
+                    <p>
+                        Make information inside multiple PDF documents easier to find,
+                        understand, and reference.
+                    </p>
+                    <div class="panel-divider"></div>
+                    <div class="panel-stat"><strong>2</strong><span>Core workflows: ingestion and question answering</span></div>
+                    <div class="panel-stat"><strong>384</strong><span>Embedding dimensions with all-MiniLM-L6-v2</span></div>
+                </aside>
+            </div>
+        </section>
+
+        <section class="project-section" id="problem">
+            <div class="section-heading">
+                <span class="section-index">02 / PROBLEM & APPROACH</span>
+                <h2>Why build <span>DocuMind?</span></h2>
+            </div>
+            <div class="problem-grid">
+                <article class="detail-card">
+                    <div class="card-number">01</div>
+                    <h3>The challenge</h3>
+                    <p>
+                        Finding a specific answer inside long PDF files can require manually
+                        scanning pages and searching for exact keywords. This becomes more
+                        difficult when information is spread across several documents.
+                    </p>
+                </article>
+                <article class="detail-card">
+                    <div class="card-number">02</div>
+                    <h3>The approach</h3>
+                    <p>
+                        Convert document text into semantic vector representations, retrieve
+                        passages relevant to a user's question, and pass those passages to
+                        an LLM as supporting context.
+                    </p>
+                </article>
+                <article class="detail-card">
+                    <div class="card-number">03</div>
+                    <h3>The outcome</h3>
+                    <p>
+                        Users can query their uploaded documents conversationally and receive
+                        context-aware responses accompanied by source document names and page
+                        references.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="project-section" id="architecture">
+            <div class="section-heading">
+                <span class="section-index">03 / SYSTEM ARCHITECTURE</span>
+                <h2>Two workflows. One <span>knowledge system.</span></h2>
+                <p class="section-intro">
+                    DocuMind separates document ingestion from question answering. Ingestion
+                    prepares and indexes the knowledge; question answering retrieves that
+                    knowledge when a user asks something.
+                </p>
+            </div>
+
+            <div class="architecture-panel">
+                <div class="architecture-title">DOCUMIND / HIGH-LEVEL ARCHITECTURE</div>
+                <div class="architecture-flow">
+                    <div class="flow-column">
+                        <div class="flow-label">DOCUMENT INGESTION</div>
+                        <div class="flow-node">PDF Upload</div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-node">Text & Page Extraction <small>PyMuPDF</small></div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-node">Overlapping Text Chunks <small>LangChain Text Splitters</small></div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-node">Semantic Embeddings <small>Sentence Transformers</small></div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-node accent-node">FAISS Vector Index <small>Embeddings + metadata</small></div>
+                    </div>
+                    <div class="architecture-bridge">
+                        <span>INDEXED KNOWLEDGE</span>
+                        <b>⇅</b>
+                        <span>RETRIEVAL</span>
+                    </div>
+                    <div class="flow-column">
+                        <div class="flow-label">QUESTION ANSWERING</div>
+                        <div class="flow-node">Natural-Language Question</div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-node">Question Embedding <small>Sentence Transformers</small></div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-node">Similarity Search & Filtering <small>FAISS + threshold</small></div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-node">Context + Prompt <small>Relevant document chunks</small></div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-node accent-node">Gemini Response <small>Answer + source references</small></div>
+                    </div>
+                </div>
+                <p class="architecture-note">
+                    Simplified conceptual view of the two main workflows; the persisted vector
+                    index and metadata connect ingestion with later retrieval.
+                </p>
+            </div>
+        </section>
+
+        <section class="project-section" id="workflow">
+            <div class="section-heading">
+                <span class="section-index">04 / IMPLEMENTATION</span>
+                <h2>How the system <span>works.</span></h2>
+            </div>
+
+            <div class="workflow-block">
+                <div class="workflow-heading">
+                    <span class="workflow-badge">PIPELINE A</span>
+                    <div><h3>Document ingestion</h3><p>Preparing PDFs for semantic retrieval.</p></div>
+                </div>
+                <ol class="step-list">
+                    <li><span class="step-count">01</span><div><h4>Upload PDF documents</h4><p>The user adds one or more PDF files through the Streamlit interface.</p></div></li>
+                    <li><span class="step-count">02</span><div><h4>Extract text and page information</h4><p>PyMuPDF reads extractable text from each PDF page while retaining page information for later source references.</p></div></li>
+                    <li><span class="step-count">03</span><div><h4>Split text into chunks</h4><p>LangChain text splitters divide long extracted text into smaller overlapping segments. Chunking makes retrieval more focused while overlap helps preserve context across boundaries.</p></div></li>
+                    <li><span class="step-count">04</span><div><h4>Generate semantic embeddings</h4><p>Sentence Transformers using <code>all-MiniLM-L6-v2</code> converts each chunk into a numerical vector representation.</p></div></li>
+                    <li><span class="step-count">05</span><div><h4>Index and persist vectors</h4><p>FAISS stores the vectors for similarity search. Document metadata is persisted separately so retrieved chunks can be associated with their source documents and pages.</p></div></li>
+                </ol>
+            </div>
+
+            <div class="workflow-block">
+                <div class="workflow-heading">
+                    <span class="workflow-badge cyan-badge">PIPELINE B</span>
+                    <div><h3>RAG question answering</h3><p>Retrieving relevant evidence before generating an answer.</p></div>
+                </div>
+                <ol class="step-list">
+                    <li><span class="step-count">01</span><div><h4>Accept a natural-language question</h4><p>The user asks a question about the uploaded documents through the application.</p></div></li>
+                    <li><span class="step-count">02</span><div><h4>Embed the question</h4><p>The same embedding model transforms the question into a vector in the same semantic space as the document chunks.</p></div></li>
+                    <li><span class="step-count">03</span><div><h4>Retrieve relevant chunks</h4><p>FAISS searches the indexed vectors for chunks that are semantically similar to the question.</p></div></li>
+                    <li><span class="step-count">04</span><div><h4>Apply similarity filtering</h4><p>A configurable similarity threshold filters out low-relevance retrieval results before context is assembled.</p></div></li>
+                    <li><span class="step-count">05</span><div><h4>Generate a context-aware response</h4><p>Relevant chunks are included in the prompt sent to the Gemini API. Gemini uses the supplied context to generate the response.</p></div></li>
+                    <li><span class="step-count">06</span><div><h4>Show answer and sources</h4><p>The application displays the generated answer together with source document names and page references.</p></div></li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="project-section" id="features">
+            <div class="section-heading">
+                <span class="section-index">05 / CAPABILITIES</span>
+                <h2>Built-in <span>features.</span></h2>
+            </div>
+            <div class="feature-grid">
+                <article class="feature-card"><span>01</span><h3>Multi-document support</h3><p>Upload and search across multiple PDF documents in one knowledge collection.</p></article>
+                <article class="feature-card"><span>02</span><h3>Semantic search</h3><p>Retrieve content by meaning and contextual similarity, not only exact keyword matches.</p></article>
+                <article class="feature-card"><span>03</span><h3>Duplicate detection</h3><p>Use SHA-256 hashing to identify duplicate PDF content and avoid redundant ingestion.</p></article>
+                <article class="feature-card"><span>04</span><h3>Document management</h3><p>Delete documents and rebuild the vector index to keep indexed content synchronized.</p></article>
+                <article class="feature-card"><span>05</span><h3>Similarity filtering</h3><p>Apply a configurable threshold to filter low-scoring retrieval results.</p></article>
+                <article class="feature-card"><span>06</span><h3>Persistent storage</h3><p>Save and reload the FAISS index and document metadata between application sessions.</p></article>
+                <article class="feature-card"><span>07</span><h3>Source references</h3><p>Display source document names and page numbers alongside generated answers.</p></article>
+                <article class="feature-card"><span>08</span><h3>Document summarization</h3><p>Provide document summarization as part of the document intelligence experience.</p></article>
+            </div>
+        </section>
+
+        <section class="project-section" id="tech-stack">
+            <div class="section-heading">
+                <span class="section-index">06 / TECHNOLOGY</span>
+                <h2>Technology <span>stack.</span></h2>
+            </div>
+            <div class="tech-table-wrap">
+                <table class="tech-table">
+                    <thead><tr><th>COMPONENT</th><th>TECHNOLOGY</th><th>ROLE IN THE SYSTEM</th></tr></thead>
+                    <tbody>
+                        <tr><td>Programming language</td><td>Python</td><td>Core application and pipeline logic</td></tr>
+                        <tr><td>Frontend</td><td>Streamlit</td><td>Document upload and interactive user interface</td></tr>
+                        <tr><td>PDF processing</td><td>PyMuPDF</td><td>Text extraction and page information</td></tr>
+                        <tr><td>Text chunking</td><td>LangChain Text Splitters</td><td>Splitting text into overlapping chunks</td></tr>
+                        <tr><td>Embedding model</td><td>Sentence Transformers</td><td>Semantic vector generation</td></tr>
+                        <tr><td>Model</td><td><code>all-MiniLM-L6-v2</code></td><td>384-dimensional text embeddings</td></tr>
+                        <tr><td>Vector search</td><td>FAISS</td><td>Similarity search over document embeddings</td></tr>
+                        <tr><td>Generative AI</td><td>Google Gemini API</td><td>Context-grounded answer generation</td></tr>
+                        <tr><td>Numerical processing</td><td>NumPy</td><td>Numerical and vector operations</td></tr>
+                        <tr><td>Configuration</td><td>python-dotenv</td><td>Environment-based configuration and API key loading</td></tr>
+                        <tr><td>Testing</td><td>Pytest</td><td>Automated component and pipeline tests</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="project-section" id="structure">
+            <div class="section-heading">
+                <span class="section-index">07 / CODEBASE</span>
+                <h2>Project <span>structure.</span></h2>
+                <p class="section-intro">The codebase separates core processing components, configuration, utilities, documentation, and tests.</p>
+            </div>
+            <pre class="tree-block"><code>DocuMind/
+├── app.py
+├── requirements.txt
+├── .env.example
+├── config/
+│   └── settings.py
+├── core/
+│   ├── pdf_processor.py
+│   ├── text_splitter.py
+│   ├── embedding_engine.py
+│   ├── vector_store.py
+│   ├── rag_pipeline.py
+│   ├── ingestion_pipeline.py
+│   └── document_manager.py
+├── utils/
+│   └── file_utils.py
+├── data/
+│   └── uploads/
+├── vector_db/
+├── docs/
+│   ├── system_architecture.md
+│   ├── rag_workflow.md
+│   ├── components.md
+│   ├── installation.md
+│   ├── system_architecture.png
+│   └── rag_workflow.png
+└── tests/
+    ├── test_pdf_processor.py
+    ├── test_gemini_connection.py
+    ├── test_text_splitter.py
+    ├── test_embedding_engine.py
+    ├── test_vector_store.py
+    ├── test_rag_pipeline.py
+    ├── test_ingestion_pipeline.py
+    ├── test_document_manager.py
+    ├── test_file_utils.py
+    ├── test_document_deletion.py
+    └── test_similarity_threshold.py</code></pre>
+        </section>
+
+        <section class="project-section" id="testing">
+            <div class="section-heading">
+                <span class="section-index">08 / QUALITY</span>
+                <h2>Testing & <span>reliability.</span></h2>
+            </div>
+            <div class="testing-grid">
+                <div class="section-copy">
+                    <p>
+                        Pytest is used to validate individual components and important
+                        end-to-end behaviors across the document intelligence pipeline.
+                        The test suite is organized around PDF processing, text splitting,
+                        embeddings, vector storage, RAG, ingestion, document management,
+                        deletion, file utilities, and similarity threshold behavior.
+                    </p>
+                    <p>
+                        This modular testing approach helps isolate failures and makes it
+                        easier to verify changes to one part of the pipeline without
+                        relying only on manual UI testing.
+                    </p>
+                </div>
+                <div class="command-panel">
+                    <div class="command-panel-title"><span></span><span></span><span></span> TEST COMMAND</div>
+                    <code>python -m pytest -v</code>
+                    <p>Run the project's automated test suite from the repository root.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="project-section" id="setup">
+            <div class="section-heading">
+                <span class="section-index">09 / GET STARTED</span>
+                <h2>Run it <span>locally.</span></h2>
+            </div>
+            <div class="setup-panel">
+                <div class="setup-step"><span>01</span><div><h3>Clone the repository</h3><pre><code>git clone https://github.com/Nikk-hub-code/DocuMind
+cd DocuMind</code></pre></div></div>
+                <div class="setup-step"><span>02</span><div><h3>Create and activate a virtual environment</h3><pre><code>python -m venv venv
+.\venv\Scripts\Activate.ps1</code></pre></div></div>
+                <div class="setup-step"><span>03</span><div><h3>Install dependencies</h3><pre><code>pip install -r requirements.txt</code></pre></div></div>
+                <div class="setup-step"><span>04</span><div><h3>Configure environment variables</h3><pre><code>GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=gemini-3.5-flash-lite
+APP_NAME=DocuMind</code></pre><p class="setup-warning">Keep your real API key in your local .env file. Never commit secrets to Git.</p></div></div>
+                <div class="setup-step"><span>05</span><div><h3>Start the application</h3><pre><code>streamlit run app.py</code></pre></div></div>
+            </div>
+        </section>
+
+        <section class="project-section" id="limitations">
+            <div class="section-heading">
+                <span class="section-index">10 / ENGINEERING NOTES</span>
+                <h2>Limitations & <span>next steps.</span></h2>
+            </div>
+            <div class="two-column-notes">
+                <div class="notes-column">
+                    <h3>CURRENT LIMITATIONS</h3>
+                    <ul>
+                        <li>Scanned PDFs without extractable text are not supported by the current PDF processor.</li>
+                        <li>OCR functionality has not yet been implemented.</li>
+                        <li>The vector index is rebuilt when documents are deleted or new documents are ingested.</li>
+                        <li>Answer quality depends on document quality, retrieval relevance, similarity threshold, and LLM generation.</li>
+                        <li>Gemini API access requires an internet connection and a valid API key.</li>
+                    </ul>
+                </div>
+                <div class="notes-column future-column">
+                    <h3>FUTURE IMPROVEMENTS</h3>
+                    <ul>
+                        <li>OCR support for scanned documents.</li>
+                        <li>Improved retrieval strategies and reranking.</li>
+                        <li>More robust confidence and relevance evaluation.</li>
+                        <li>Streaming AI responses.</li>
+                        <li>Advanced document analytics.</li>
+                        <li>More comprehensive automated integration testing.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="project-outro">
+            <div class="eyebrow"><span class="status-dot"></span> MODULE DOCUMENTATION COMPLETE</div>
+            <h2>Explore the <span>source code.</span></h2>
+            <p>
+                DocuMind demonstrates a practical RAG workflow: preparing private document
+                content, retrieving semantically relevant evidence, and using an LLM to
+                generate context-aware responses.
+            </p>
+            <div class="project-actions centered-actions">
+                <a class="project-button primary" href="https://github.com/Nikk-hub-code/DocuMind" target="_blank" rel="noopener noreferrer">VIEW ON GITHUB ↗</a>
+                <a class="project-button secondary" href="../index.html">← BACK TO PORTFOLIO</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="project-footer">
+        <span>KAUSHAL OS v4.0</span>
+        <span>DOCUMIND / PROJECT MODULE 01</span>
+        <a href="../index.html">RETURN TO HOME ↑</a>
+    </footer>
+
+    <script>
+        // Lightweight reading progress indicator.
+        const progress = document.getElementById("project-progress");
+        window.addEventListener("scroll", () => {
+            const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+            const percent = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+            progress.style.width = `${percent}%`;
+        }, { passive: true });
+
+        // Let the browser restore the previous portfolio scroll position on Back.
+        if ("scrollRestoration" in history) {
+            history.scrollRestoration = "auto";
+        }
+    </script>
+</body>
+</html>

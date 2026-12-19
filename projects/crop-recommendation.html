@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Crop Recommendation System — a Flask-based machine learning application that predicts suitable crop categories from soil nutrients and environmental conditions.">
+    <meta name="theme-color" content="#020508">
+    <title>Crop Recommendation System | Kaushal OS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../project-details.css">
+</head>
+<body class="project-page">
+    <div class="project-progress" id="project-progress"></div>
+
+    <header class="project-nav">
+        <a class="project-brand" href="../index.html">KAUSHAL OS <span>v4.0</span></a>
+        <a class="back-link" href="../index.html"><span aria-hidden="true">←</span> BACK TO PORTFOLIO</a>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="project-hero">
+            <div class="project-hero-inner">
+                <div class="eyebrow"><span class="status-dot"></span> PROJECT MODULE / 03</div>
+                <div class="project-kicker">MACHINE LEARNING · AGRICULTURE · MULTICLASS CLASSIFICATION</div>
+                <h1>Crop <span>Recommendation System</span></h1>
+                <p class="project-lead">
+                    A machine learning application that recommends a crop category using seven
+                    agricultural parameters: soil nutrients, temperature, humidity, soil pH,
+                    and rainfall. A Random Forest model powers predictions through a Flask web interface.
+                </p>
+
+                <div class="project-tags" aria-label="Technologies">
+                    <span>Python</span><span>Scikit-learn</span><span>Random Forest</span>
+                    <span>Pandas</span><span>Flask</span><span>Joblib</span>
+                </div>
+
+                <div class="project-actions">
+                    <a class="project-button primary" href="https://github.com/Nikk-hub-code/Crop-Recommendation-System" target="_blank" rel="noopener noreferrer">
+                        VIEW SOURCE CODE <span aria-hidden="true">↗</span>
+                    </a>
+                    <a class="project-button secondary" href="#architecture">
+                        VIEW ARCHITECTURE <span aria-hidden="true">↓</span>
+                    </a>
+                </div>
+
+                <div class="project-meta">
+                    <div><span class="meta-label">PROJECT TYPE</span><strong>Machine Learning Application</strong></div>
+                    <div><span class="meta-label">CORE MODEL</span><strong>Random Forest Classifier</strong></div>
+                    <div><span class="meta-label">REPORTED ACCURACY</span><strong>99.32% on project test split</strong></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- OVERVIEW -->
+        <section class="project-section" id="overview">
+            <div class="section-heading">
+                <span class="section-index">01 / OVERVIEW</span>
+                <h2>Crop selection through <span>agricultural data.</span></h2>
+            </div>
+            <div class="overview-grid">
+                <div class="section-copy">
+                    <p>
+                        Crop Recommendation System frames crop selection as a supervised
+                        multiclass classification task. It learns relationships between
+                        agricultural conditions and crop labels from a labeled CSV dataset.
+                    </p>
+                    <p>
+                        The application accepts seven numerical inputs: nitrogen (N), phosphorus
+                        (P), potassium (K), temperature, humidity, soil pH, and rainfall. These
+                        values pass through the same fitted preprocessing pipeline used during
+                        model training before the classifier predicts a crop category.
+                    </p>
+                    <p>
+                        A Flask backend connects the saved machine learning artifacts to an
+                        HTML form, allowing users to submit values in a browser and view the
+                        resulting recommendation without running prediction code manually.
+                    </p>
+                </div>
+                <aside class="highlight-panel">
+                    <div class="panel-label">MODEL SNAPSHOT</div>
+                    <h3>An end-to-end classification workflow, from CSV data to web prediction.</h3>
+                    <p>
+                        Training and inference are separated, with the model and preprocessing
+                        objects persisted for reuse by the Flask application.
+                    </p>
+                    <div class="panel-divider"></div>
+                    <div class="panel-stat"><strong>7</strong><span>Agricultural input features</span></div>
+                    <div class="panel-stat"><strong>200</strong><span>Decision trees in the Random Forest configuration</span></div>
+                    <div class="panel-stat"><strong>99.32%</strong><span>Reported accuracy on the development test split</span></div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- PROBLEM & APPROACH -->
+        <section class="project-section" id="problem">
+            <div class="section-heading">
+                <span class="section-index">02 / PROBLEM & APPROACH</span>
+                <h2>Turn field conditions into <span>a crop prediction.</span></h2>
+            </div>
+            <div class="problem-grid">
+                <article class="detail-card">
+                    <div class="card-number">01</div>
+                    <h3>The challenge</h3>
+                    <p>
+                        Crop suitability is influenced by multiple soil and environmental
+                        factors. Considering these parameters together is more informative
+                        than relying on a single measurement or an isolated condition.
+                    </p>
+                </article>
+                <article class="detail-card">
+                    <div class="card-number">02</div>
+                    <h3>The approach</h3>
+                    <p>
+                        Train a Random Forest classifier on labeled agricultural records.
+                        Encode crop labels, split the data, scale numerical features, evaluate
+                        the model, and save the fitted artifacts for inference.
+                    </p>
+                </article>
+                <article class="detail-card">
+                    <div class="card-number">03</div>
+                    <h3>The outcome</h3>
+                    <p>
+                        A browser-based application accepts the seven parameters and returns
+                        a predicted crop category. The output is a dataset-based recommendation,
+                        not a guarantee of yield or a substitute for local agronomic advice.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ARCHITECTURE -->
+        <section class="project-section" id="architecture">
+            <div class="section-heading">
+                <span class="section-index">03 / SYSTEM ARCHITECTURE</span>
+                <h2>From training pipeline to <span>Flask inference.</span></h2>
+                <p class="section-intro">
+                    The system has two connected paths: an offline training workflow that
+                    creates reusable artifacts, and an inference workflow that loads those
+                    artifacts to process user-submitted agricultural values.
+                </p>
+            </div>
+
+            <div class="architecture-panel">
+                <div class="architecture-title">CROP RECOMMENDATION / TRAINING + INFERENCE FLOW</div>
+                <div class="architecture-flow">
+                    <div class="flow-column">
+                        <div class="flow-label">MODEL TRAINING</div>
+                        <div class="flow-node">Crop Recommendation CSV <small>Seven features + crop label</small></div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-node">Preprocessing <small>Feature / target separation · label encoding</small></div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-node">Train-Test Split <small>80% training · 20% testing</small></div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-node">StandardScaler <small>Fit on training features only</small></div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-node accent-node">Random Forest Classifier <small>200 estimators · model evaluation</small></div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-node accent-node">Saved Model Artifacts <small>Model · scaler · label encoder</small></div>
+                    </div>
+                    <div class="architecture-bridge">
+                        <span>SAVED</span>
+                        <b>↓</b>
+                        <span>REUSED</span>
+                    </div>
+                    <div class="flow-column">
+                        <div class="flow-label">PREDICTION APPLICATION</div>
+                        <div class="flow-node">User Input Form <small>Seven agricultural parameters</small></div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-node">Flask Backend <small>Read and validate submitted values</small></div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-node">Saved StandardScaler <small>Transform input features</small></div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-node">Random Forest Model <small>Predict encoded crop label</small></div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-node accent-node">Label Decoding <small>Convert numerical output to crop name</small></div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-node accent-node">Recommendation Display <small>Rendered in the HTML interface</small></div>
+                    </div>
+                </div>
+                <div class="architecture-note">
+                    <strong>Important:</strong> the scaler and label encoder loaded during
+                    prediction must be the same fitted artifacts created for the trained model.
+                    The architecture diagram represents the documented training and inference design.
+                </div>
+            </div>
+        </section>
+
+        <!-- WORKFLOW -->
+        <section class="project-section" id="workflow">
+            <div class="section-heading">
+                <span class="section-index">04 / IMPLEMENTATION</span>
+                <h2>How the model <span>learns and predicts.</span></h2>
+            </div>
+            <div class="workflow-block">
+                <div class="workflow-heading">
+                    <span class="workflow-badge">TRAINING PIPELINE</span>
+                    <div>
+                        <h3>Prepare data and train the classifier</h3>
+                        <p>Build a reproducible model from labeled agricultural observations.</p>
+                    </div>
+                </div>
+                <ol class="step-list">
+                    <li><span class="step-count">01</span><div><h4>Load the agricultural dataset</h4><p>Pandas loads <code>dataset/Crop_recommendation.csv</code>. The seven input columns are N, P, K, temperature, humidity, ph, and rainfall; the target column is <code>label</code>.</p></div></li>
+                    <li><span class="step-count">02</span><div><h4>Separate features and encode crop labels</h4><p>The feature matrix X contains the seven numerical inputs. The target vector y contains crop names, which LabelEncoder maps to numerical class identifiers.</p></div></li>
+                    <li><span class="step-count">03</span><div><h4>Create training and testing subsets</h4><p><code>train_test_split</code> divides the records into 80% training data and 20% testing data. A fixed random state supports reproducibility.</p></div></li>
+                    <li><span class="step-count">04</span><div><h4>Fit and apply feature scaling</h4><p>StandardScaler learns its mean and standard deviation from the training features only. The fitted scaler transforms both training and testing features.</p></div></li>
+                    <li><span class="step-count">05</span><div><h4>Train the Random Forest model</h4><p>A RandomForestClassifier configured with 200 estimators learns patterns between the agricultural input features and encoded crop categories.</p></div></li>
+                    <li><span class="step-count">06</span><div><h4>Evaluate and persist the artifacts</h4><p>The model is evaluated with accuracy and a classification report. Joblib saves the classifier, fitted scaler, and label encoder for use by the application.</p></div></li>
+                </ol>
+            </div>
+            <div class="workflow-block">
+                <div class="workflow-heading">
+                    <span class="workflow-badge">INFERENCE PIPELINE</span>
+                    <div>
+                        <h3>Generate a recommendation through Flask</h3>
+                        <p>Reuse the training-time transformations for each submitted input.</p>
+                    </div>
+                </div>
+                <ol class="step-list">
+                    <li><span class="step-count">01</span><div><h4>Collect the seven input values</h4><p>The HTML form collects N, P, K, temperature, humidity, pH, and rainfall from the user.</p></div></li>
+                    <li><span class="step-count">02</span><div><h4>Process the request in Flask</h4><p>The backend reads the submitted values, converts them to numerical form, and should validate missing, malformed, or out-of-range inputs.</p></div></li>
+                    <li><span class="step-count">03</span><div><h4>Apply the saved scaler</h4><p>The input row is transformed using the fitted StandardScaler loaded from <code>models/scaler.pkl</code>; the scaler is not fitted again on a single user input.</p></div></li>
+                    <li><span class="step-count">04</span><div><h4>Predict and decode the crop class</h4><p>The Random Forest predicts a numerical class. The saved LabelEncoder converts that class back into its crop name.</p></div></li>
+                    <li><span class="step-count">05</span><div><h4>Render the recommendation</h4><p>Flask passes the predicted crop to the HTML template so the result can be displayed in the browser.</p></div></li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- FEATURES -->
+        <section class="project-section" id="features">
+            <div class="section-heading">
+                <span class="section-index">05 / CAPABILITIES</span>
+                <h2>What the application <span>provides.</span></h2>
+            </div>
+            <div class="feature-grid">
+                <article class="feature-card"><div class="card-number">01</div><h3>Seven-parameter input</h3><p>Combines soil nutrients and environmental measurements in a single prediction request.</p></article>
+                <article class="feature-card"><div class="card-number">02</div><h3>Multiclass prediction</h3><p>Predicts among the crop categories represented in the labeled training dataset.</p></article>
+                <article class="feature-card"><div class="card-number">03</div><h3>Consistent preprocessing</h3><p>Reuses the fitted scaler and label encoder so inference follows the training transformations.</p></article>
+                <article class="feature-card"><div class="card-number">04</div><h3>Browser-based interface</h3><p>Uses Flask and HTML templates to accept inputs and display a crop recommendation.</p></article>
+                <article class="feature-card"><div class="card-number">05</div><h3>Persistent model artifacts</h3><p>Loads serialized model components instead of retraining for every prediction request.</p></article>
+                <article class="feature-card"><div class="card-number">06</div><h3>Model score inspection</h3><p>Random Forest's <code>predict_proba()</code> can provide class probability scores, including a top-three view where surfaced by the application. These are model estimates, not probabilities of successful harvest.</p></article>
+            </div>
+        </section>
+
+        <!-- ENGINEERING DECISIONS -->
+        <section class="project-section" id="engineering">
+            <div class="section-heading">
+                <span class="section-index">06 / ENGINEERING DECISIONS</span>
+                <h2>Preprocessing, model choice & <span>reliability.</span></h2>
+            </div>
+            <div class="two-column-notes">
+                <div class="notes-column">
+                    <h3>IMPLEMENTATION DECISIONS</h3>
+                    <ul>
+                        <li><strong>Random Forest:</strong> combines multiple decision trees and captures nonlinear relationships between input parameters and crop classes.</li>
+                        <li><strong>200 estimators:</strong> the configured forest contains 200 decision trees whose predictions are combined for classification.</li>
+                        <li><strong>LabelEncoder:</strong> maps categorical crop names to numeric class identifiers and reverses the mapping after prediction.</li>
+                        <li><strong>StandardScaler:</strong> retained as part of the preprocessing workflow, although tree-based Random Forest models generally do not require feature scaling.</li>
+                        <li><strong>Joblib:</strong> persists the model and fitted preprocessing objects so training and inference remain separate.</li>
+                    </ul>
+                </div>
+                <div class="notes-column future-column">
+                    <h3>RELIABILITY PRACTICES</h3>
+                    <ul>
+                        <li>Split the data before fitting the scaler to avoid leaking test-set statistics into training.</li>
+                        <li>Reuse the training-fitted scaler for every prediction.</li>
+                        <li>Keep the model, scaler, and label encoder compatible and regenerate them together after pipeline changes.</li>
+                        <li>Evaluate per-class precision, recall, F1-score, and support rather than relying only on aggregate accuracy.</li>
+                        <li>Validate generalization on independent or regionally diverse agricultural data before real-world use.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="formula-panel">
+                <div class="panel-label">STANDARDIZATION</div>
+                <p>For each feature, StandardScaler applies the training-set mean and standard deviation:</p>
+                <div class="formula-expression">z = (x − μ<sub>train</sub>) / σ<sub>train</sub></div>
+                <p class="setup-warning">The values μ and σ are learned from the training subset and reused during inference. Random Forest itself is generally insensitive to feature scale; the scaler is retained here to keep the implemented preprocessing pipeline consistent.</p>
+            </div>
+        </section>
+
+        <!-- TECH STACK -->
+        <section class="project-section" id="tech-stack">
+            <div class="section-heading">
+                <span class="section-index">07 / TECHNOLOGY</span>
+                <h2>The tools behind <span>the system.</span></h2>
+            </div>
+            <div class="tech-table-wrap">
+                <table class="tech-table">
+                    <thead><tr><th>TECHNOLOGY</th><th>ROLE IN THE PROJECT</th></tr></thead>
+                    <tbody>
+                        <tr><td>Python</td><td>Core language for data processing, model training, and backend logic.</td></tr>
+                        <tr><td>Scikit-learn</td><td>Machine learning model, preprocessing, data splitting, and evaluation utilities.</td></tr>
+                        <tr><td>RandomForestClassifier</td><td>Ensemble classifier used to predict crop categories.</td></tr>
+                        <tr><td>Pandas</td><td>Loads and manipulates the agricultural CSV dataset.</td></tr>
+                        <tr><td>NumPy</td><td>Numerical data operations and model input preparation.</td></tr>
+                        <tr><td>Flask</td><td>Backend web framework that serves the prediction interface.</td></tr>
+                        <tr><td>HTML</td><td>Form interface for entering agricultural parameters and viewing results.</td></tr>
+                        <tr><td>Joblib</td><td>Serializes and loads the trained model and preprocessing artifacts.</td></tr>
+                        <tr><td>Matplotlib / Seaborn</td><td>Visualization and exploratory analysis during model development.</td></tr>
+                        <tr><td>Jupyter Notebook</td><td>Interactive experimentation and model development.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- CODEBASE -->
+        <section class="project-section" id="structure">
+            <div class="section-heading">
+                <span class="section-index">08 / CODEBASE</span>
+                <h2>A modular <span>project structure.</span></h2>
+                <p class="section-intro">Dataset, model artifacts, experimentation, and the web application are kept in separate locations.</p>
+            </div>
+            <div class="tree-block">
+                <div class="tree-title">CROP RECOMMENDATION SYSTEM / PROJECT ROOT</div>
+                <pre><code>Crop Recommendation System/
+│
+├── dataset/
+│   └── Crop_recommendation.csv
+│
+├── models/
+│   ├── crop_model.pkl
+│   ├── scaler.pkl
+│   └── label_encoder.pkl
+│
+├── notebooks/
+│   └── training.ipynb
+│
+├── app/
+│   └── app.py
+│
+├── templates/
+│   └── index.html
+│
+├── static/
+│   ├── css/
+│   ├── js/
+│   └── images/
+│
+├── main.py
+├── requirements.txt
+└── README.md</code></pre>
+            </div>
+            <div class="two-column-notes">
+                <div class="notes-column">
+                    <h3>TRAINING & DATA</h3>
+                    <ul>
+                        <li><code>dataset/</code> stores the CSV records used for training and evaluation.</li>
+                        <li><code>notebooks/</code> contains the Jupyter Notebook for exploration and experimentation.</li>
+                        <li><code>main.py</code> runs preprocessing, training, evaluation, and artifact saving.</li>
+                        <li><code>models/</code> stores the serialized classifier, scaler, and label encoder.</li>
+                    </ul>
+                </div>
+                <div class="notes-column future-column">
+                    <h3>APPLICATION</h3>
+                    <ul>
+                        <li><code>app/app.py</code> loads artifacts, handles requests, and generates predictions.</li>
+                        <li><code>templates/</code> contains the HTML pages rendered by Flask.</li>
+                        <li><code>static/</code> stores frontend assets such as stylesheets, scripts, and images.</li>
+                        <li><code>requirements.txt</code> lists the Python dependencies needed to run the project.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- EVALUATION -->
+        <section class="project-section" id="testing">
+            <div class="section-heading">
+                <span class="section-index">09 / MODEL EVALUATION</span>
+                <h2>Measure more than <span>accuracy.</span></h2>
+                <p class="section-intro">The model was evaluated on a held-out test subset. The reported result is tied to that dataset and split.</p>
+            </div>
+            <div class="testing-grid">
+                <article class="detail-card">
+                    <div class="card-number">RESULT</div>
+                    <h3>99.32% reported accuracy</h3>
+                    <p>Approximate accuracy recorded during project development on the 20% test subset. It is not a guarantee of performance on new regions, seasons, or real-world farms.</p>
+                </article>
+                <article class="detail-card">
+                    <div class="card-number">METRICS</div>
+                    <h3>Classification report</h3>
+                    <p>Precision, recall, F1-score, and support provide per-class information that helps reveal performance differences between crop categories.</p>
+                </article>
+                <article class="detail-card">
+                    <div class="card-number">NEXT CHECK</div>
+                    <h3>Validate generalization</h3>
+                    <p>Stratified cross-validation, confusion-matrix inspection, and an independent regional dataset would provide stronger evidence of model reliability.</p>
+                </article>
+            </div>
+            <div class="architecture-note">
+                <strong>Evaluation note:</strong> high test accuracy on one dataset split does not
+                establish real-world agronomic suitability. The model learns patterns represented
+                in its training data and may not generalize to unseen soil types or local conditions.
+            </div>
+        </section>
+
+        <!-- SETUP -->
+        <section class="project-section" id="setup">
+            <div class="section-heading">
+                <span class="section-index">10 / GET STARTED</span>
+                <h2>Run the application <span>locally.</span></h2>
+            </div>
+            <div class="setup-panel">
+                <div class="command-panel-title">WINDOWS POWERSHELL / LOCAL SETUP</div>
+                <div class="setup-step"><span>01</span><div><h3>Clone the repository</h3><pre><code>git clone https://github.com/Nikk-hub-code/Crop-Recommendation-System.git
+cd Crop-Recommendation-System</code></pre></div></div>
+                <div class="setup-step"><span>02</span><div><h3>Create and activate a virtual environment</h3><pre><code>python -m venv venv
+.\venv\Scripts\Activate.ps1</code></pre></div></div>
+                <div class="setup-step"><span>03</span><div><h3>Install dependencies</h3><pre><code>pip install -r requirements.txt</code></pre></div></div>
+                <div class="setup-step"><span>04</span><div><h3>Train the model if artifacts are missing</h3><pre><code>python main.py</code></pre><p>This generates <code>models/crop_model.pkl</code>, <code>models/scaler.pkl</code>, and <code>models/label_encoder.pkl</code>. Skip this step if compatible artifacts are already present.</p></div></div>
+                <div class="setup-step"><span>05</span><div><h3>Start the Flask application</h3><pre><code>python app/app.py</code></pre></div></div>
+                <div class="setup-step"><span>06</span><div><h3>Open the local application</h3><pre><code>http://127.0.0.1:5000</code></pre><p>Enter the seven agricultural values in the browser form and submit them to receive a crop category prediction.</p></div></div>
+            </div>
+            <div class="setup-warning">
+                <strong>Common setup checks:</strong> if a model file is missing, run <code>python main.py</code> and confirm all three artifacts exist in <code>models/</code>. If Flask cannot find the template, verify that <code>templates/index.html</code> exists at the project root and that the Flask app uses the correct template directory. If a dependency is missing, activate the virtual environment and reinstall <code>requirements.txt</code>.
+            </div>
+        </section>
+
+        <!-- LIMITATIONS & ROADMAP -->
+        <section class="project-section" id="limitations">
+            <div class="section-heading">
+                <span class="section-index">11 / ENGINEERING NOTES</span>
+                <h2>Current boundaries & <span>future direction.</span></h2>
+            </div>
+            <div class="two-column-notes">
+                <div class="notes-column">
+                    <h3>CURRENT LIMITATIONS</h3>
+                    <ul>
+                        <li>Predictions are limited to crop categories represented in the training dataset.</li>
+                        <li>The model learns from the dataset's coverage and may not represent every region, season, or local farming condition.</li>
+                        <li>The application does not independently measure soil, retrieve live weather, analyze market prices, or estimate guaranteed yield.</li>
+                        <li>Model probability scores, if displayed, are classifier outputs and do not measure the probability of agricultural success.</li>
+                        <li>Model artifacts need to remain compatible with the preprocessing code and library versions.</li>
+                    </ul>
+                </div>
+                <div class="notes-column future-column">
+                    <h3>FUTURE IMPROVEMENTS</h3>
+                    <ul>
+                        <li>Compare Random Forest with XGBoost, SVM, KNN, and other classification algorithms.</li>
+                        <li>Add cross-validation and systematic hyperparameter tuning.</li>
+                        <li>Use feature importance or SHAP to explain model predictions.</li>
+                        <li>Integrate weather APIs and trusted external soil datasets.</li>
+                        <li>Provide crop suitability explanations and regional context.</li>
+                        <li>Collect more geographically diverse agricultural data and validate on independent samples.</li>
+                        <li>Improve responsive UI design and deploy with a production-grade web server.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- OUTRO -->
+        <section class="project-outro">
+            <div class="eyebrow"><span class="status-dot"></span> MODULE DOCUMENTATION COMPLETE</div>
+            <h2>Machine learning for <span>informed crop selection.</span></h2>
+            <p>
+                This project demonstrates an end-to-end supervised machine learning workflow:
+                agricultural data preparation, multiclass Random Forest training, model
+                evaluation, artifact persistence, and Flask-based inference. Its predictions
+                are intended as data-driven suggestions and should be validated against local
+                agricultural knowledge and real-world conditions.
+            </p>
+            <div class="project-actions centered-actions">
+                <a class="project-button primary" href="https://github.com/Nikk-hub-code/Crop-Recommendation-System" target="_blank" rel="noopener noreferrer">VIEW ON GITHUB ↗</a>
+                <a class="project-button secondary" href="../index.html">← BACK TO PORTFOLIO</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="project-footer">
+        <span>KAUSHAL OS v4.0</span>
+        <span>CROP RECOMMENDATION SYSTEM / PROJECT MODULE 03</span>
+        <a href="../index.html">RETURN TO HOME ↑</a>
+    </footer>
+
+    <script>
+        // Lightweight reading progress indicator.
+        const progress = document.getElementById("project-progress");
+        window.addEventListener("scroll", () => {
+            const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+            const percent = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+            progress.style.width = `${percent}%`;
+        }, { passive: true });
+
+        if ("scrollRestoration" in history) {
+            history.scrollRestoration = "auto";
+        }
+    </script>
+</body>
+</html>

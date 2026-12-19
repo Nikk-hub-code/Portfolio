@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Editor Settings
+.vscode/
+
+# Environment variables / secrets
+.env
+.env.*
+
+# Logs
+*.log
+npm-debug.log*
+
+# Deployment (Vercel)
+.vercel/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

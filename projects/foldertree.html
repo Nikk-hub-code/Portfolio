@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="FolderTree — a Python CLI for project directory analysis, folder tree generation, language detection, and Markdown or TXT documentation.">
+<meta name="theme-color" content="#020508"><title>FolderTree | Kaushal OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../project-details.css">
+</head>
+<body class="project-page">
+<div class="project-progress" id="project-progress"></div>
+<header class="project-nav"><a class="project-brand" href="../index.html">KAUSHAL OS <span>v4.0</span></a><a class="back-link" href="../index.html"><span aria-hidden="true">←</span> BACK TO PORTFOLIO</a></header>
+<main>
+<section class="project-hero"><div class="project-hero-inner">
+<div class="eyebrow"><span class="status-dot"></span> PROJECT MODULE / 04</div><div class="project-kicker">PYTHON · CLI DEVELOPMENT · DEVELOPER TOOLING</div>
+<h1>Folder<span>Tree</span></h1>
+<p class="project-lead">A Python command-line tool that scans project directories, analyzes files and programming languages, generates readable folder trees, and turns the results into structured Markdown or plain-text documentation.</p>
+<div class="project-tags" aria-label="Technologies"><span>Python</span><span>CLI</span><span>pathlib</span><span>argparse</span><span>pytest</span><span>setuptools</span></div>
+<div class="project-actions"><a class="project-button primary" href="https://github.com/Nikk-hub-code/folderTree" target="_blank" rel="noopener noreferrer">VIEW SOURCE CODE <span aria-hidden="true">↗</span></a><a class="project-button secondary" href="#architecture">VIEW ARCHITECTURE <span aria-hidden="true">↓</span></a></div>
+<div class="project-meta"><div><span class="meta-label">PROJECT TYPE</span><strong>Python CLI / Developer Utility</strong></div><div><span class="meta-label">CORE FUNCTION</span><strong>Project Structure Analysis</strong></div><div><span class="meta-label">OUTPUT FORMATS</span><strong>Markdown · TXT</strong></div></div>
+</div></section>
+
+<section class="project-section" id="overview"><div class="section-heading"><span class="section-index">01 / OVERVIEW</span><h2>From project directories to <span>documentation.</span></h2></div>
+<div class="overview-grid"><div class="section-copy">
+<p>FolderTree is a Python-based command-line utility that automates the exploration and documentation of software project directories. It recursively scans a selected location and builds a structured representation of the files and folders it finds.</p>
+<p>The collected data is analyzed to calculate file and folder counts, total size, extension statistics, and programming-language distribution. FolderTree then generates a hierarchical tree and combines the results into readable project documentation.</p>
+<p>Documentation can be displayed in the terminal or exported as Markdown and plain-text files. Configurable ignore patterns help exclude paths that are not relevant to the project overview.</p>
+</div><aside class="highlight-panel"><div class="panel-label">CORE OBJECTIVE</div><h3>Scan once. Understand the structure. Generate documentation.</h3><p>Replace repetitive manual directory exploration with a reusable CLI workflow.</p><div class="panel-divider"></div><div class="panel-stat"><strong>2</strong><span>Supported export formats: Markdown and TXT</span></div><div class="panel-stat"><strong>43</strong><span>Recorded automated tests passed in the V1 test run</span></div></aside></div></section>
+
+<section class="project-section" id="problem"><div class="section-heading"><span class="section-index">02 / PROBLEM & APPROACH</span><h2>Making unfamiliar codebases <span>easier to understand.</span></h2></div>
+<div class="problem-grid">
+<article class="detail-card"><div class="card-number">01</div><h3>The challenge</h3><p>Understanding a repository often means manually opening folders, counting files, identifying languages, and writing down its structure. Repeating this work across projects is time-consuming and can produce inconsistent notes.</p></article>
+<article class="detail-card"><div class="card-number">02</div><h3>The approach</h3><p>Accept a target path through a CLI, recursively scan it, apply ignore rules, collect structured metadata, and pass the resulting project representation to independent analysis and generation components.</p></article>
+<article class="detail-card"><div class="card-number">03</div><h3>The outcome</h3><p>Produce a consistent project overview containing basic information, statistics, language distribution, and a readable directory tree, with terminal, Markdown, and TXT output options.</p></article>
+</div></section>
+
+<section class="project-section" id="architecture"><div class="section-heading"><span class="section-index">03 / SYSTEM ARCHITECTURE</span><h2>A modular <span>documentation pipeline.</span></h2><p class="section-intro">FolderTree separates command handling, filesystem scanning, analysis, documentation generation, and exporting. Structured project models connect these stages without combining their responsibilities into one module.</p></div>
+<div class="architecture-panel"><div class="architecture-title">FOLDERTREE / HIGH-LEVEL ARCHITECTURE</div><div class="architecture-flow">
+<div class="flow-column"><div class="flow-label">INPUT & COLLECTION</div><div class="flow-node">User Command <small>folderTree scan .</small></div><div class="flow-arrow">↓</div><div class="flow-node">CLI & Argument Parser <small>argparse</small></div><div class="flow-arrow">↓</div><div class="flow-node">Project Scanner <small>Recursive directory traversal</small></div><div class="flow-arrow">↓</div><div class="flow-node">Ignore Engine <small>Hidden paths + filename patterns</small></div><div class="flow-arrow">↓</div><div class="flow-node accent-node">Metadata & Project Models <small>Structured file and folder data</small></div></div>
+<div class="architecture-bridge"><span>PROJECT DATA</span><b>⇅</b><span>ANALYSIS</span></div>
+<div class="flow-column"><div class="flow-label">ANALYSIS & OUTPUT</div><div class="flow-node">Statistics Analyzer <small>Counts, size, extensions</small></div><div class="flow-arrow">↓</div><div class="flow-node">Language Analyzer <small>Extension-based mapping</small></div><div class="flow-arrow">↓</div><div class="flow-node">Tree & Documentation Generators</div><div class="flow-arrow">↓</div><div class="flow-node">Export Layer</div><div class="flow-arrow">↓</div><div class="flow-node accent-node">Terminal · Markdown · TXT</div></div>
+</div><p class="architecture-note">Conceptual architecture of the V1 workflow. Analysis and generation operate on the structured project representation produced by the scanner.</p></div></section>
+
+<section class="project-section" id="workflow"><div class="section-heading"><span class="section-index">04 / IMPLEMENTATION</span><h2>How FolderTree <span>works.</span></h2></div>
+<div class="workflow-block"><div class="workflow-heading"><span class="workflow-badge">PIPELINE A</span><div><h3>Scanning and analysis</h3><p>Turning a directory into structured project data.</p></div></div>
+<ol class="step-list">
+<li><span class="step-count">01</span><div><h4>Receive the target directory</h4><p>The CLI accepts a command such as <code>folderTree scan .</code> and the parser extracts the target path and output options.</p></div></li>
+<li><span class="step-count">02</span><div><h4>Traverse the directory</h4><p>The scanner recursively explores the selected project and identifies files and subdirectories using Python filesystem path handling.</p></div></li>
+<li><span class="step-count">03</span><div><h4>Apply ignore rules</h4><p>The ignore component filters hidden paths according to configuration and checks path names against configured patterns using <code>fnmatch</code>.</p></div></li>
+<li><span class="step-count">04</span><div><h4>Collect metadata and build models</h4><p>File and folder information is collected and organized into dedicated project, folder, file, and metadata models.</p></div></li>
+<li><span class="step-count">05</span><div><h4>Analyze project contents</h4><p>The statistics analyzer calculates file counts, folder counts, total size, and extension counts. The language analyzer maps known extensions to language names and counts their occurrences.</p></div></li>
+</ol></div>
+<div class="workflow-block"><div class="workflow-heading"><span class="workflow-badge cyan-badge">PIPELINE B</span><div><h3>Tree generation and export</h3><p>Converting analysis results into usable documentation.</p></div></div>
+<ol class="step-list">
+<li><span class="step-count">01</span><div><h4>Generate the directory tree</h4><p>The tree generator represents nested folders and files using readable branch characters and indentation.</p></div></li>
+<li><span class="step-count">02</span><div><h4>Assemble project documentation</h4><p>The documentation generator combines project information, statistics, language distribution, and the generated folder tree into a structured document.</p></div></li>
+<li><span class="step-count">03</span><div><h4>Select the output destination</h4><p>Without an output file, the generated documentation can be displayed in the terminal. An output argument selects a file export.</p></div></li>
+<li><span class="step-count">04</span><div><h4>Export Markdown or TXT</h4><p>The corresponding exporter writes the documentation as a <code>.md</code> or <code>.txt</code> file.</p></div></li>
+<li><span class="step-count">05</span><div><h4>Reuse the CLI on another project</h4><p>The same installed command can be run against different project directories, making the workflow reusable across repositories.</p></div></li>
+</ol></div></section>
+
+<section class="project-section" id="features"><div class="section-heading"><span class="section-index">05 / CAPABILITIES</span><h2>Designed for everyday <span>developer workflows.</span></h2></div><div class="feature-grid">
+<article class="feature-card"><span>01</span><h3>Recursive scanning</h3><p>Explore a target project directory and identify its files and subdirectories automatically.</p></article>
+<article class="feature-card"><span>02</span><h3>Folder tree generation</h3><p>Represent nested project structure with a readable hierarchical tree.</p></article>
+<article class="feature-card"><span>03</span><h3>Project statistics</h3><p>Calculate file counts, folder counts, total size, and file-extension counts.</p></article>
+<article class="feature-card"><span>04</span><h3>Language detection</h3><p>Estimate language distribution by mapping known file extensions to programming languages.</p></article>
+<article class="feature-card"><span>05</span><h3>Metadata collection</h3><p>Collect project and filesystem information into structured data models.</p></article>
+<article class="feature-card"><span>06</span><h3>Ignore handling</h3><p>Exclude hidden paths through configuration and skip matching names using configurable patterns.</p></article>
+<article class="feature-card"><span>07</span><h3>Documentation generation</h3><p>Combine project information, statistics, language analysis, and the directory tree.</p></article>
+<article class="feature-card"><span>08</span><h3>Multiple output formats</h3><p>Display results in the terminal or export them to Markdown and plain text.</p></article>
+</div></section>
+
+<section class="project-section" id="tech-stack"><div class="section-heading"><span class="section-index">06 / TECHNOLOGY</span><h2>Technology <span>stack.</span></h2></div><div class="tech-table-wrap"><table class="tech-table"><thead><tr><th>COMPONENT</th><th>TECHNOLOGY</th><th>ROLE IN THE SYSTEM</th></tr></thead><tbody>
+<tr><td>Programming language</td><td>Python</td><td>Core scanning, analysis, generation, and CLI logic</td></tr><tr><td>Filesystem handling</td><td><code>pathlib</code></td><td>Path operations and directory traversal</td></tr><tr><td>Pattern matching</td><td><code>fnmatch</code></td><td>Filename matching for configurable ignore patterns</td></tr><tr><td>CLI argument parsing</td><td><code>argparse</code></td><td>Command and option parsing</td></tr><tr><td>Testing</td><td>pytest</td><td>Automated component and workflow tests</td></tr><tr><td>Package configuration</td><td><code>pyproject.toml</code></td><td>Project metadata, build settings, and CLI entry point</td></tr><tr><td>Build backend</td><td>setuptools</td><td>Python package build configuration</td></tr><tr><td>Distribution build</td><td>build · wheel</td><td>Source and wheel distribution artifacts</td></tr><tr><td>Distribution validation</td><td>Twine</td><td>Validate generated package distributions</td></tr><tr><td>Version control</td><td>Git · GitHub</td><td>Source-code versioning and repository hosting</td></tr>
+</tbody></table></div></section>
+
+<section class="project-section" id="codebase"><div class="section-heading"><span class="section-index">07 / CODEBASE</span><h2>Organized by <span>responsibility.</span></h2><p class="section-intro">The <code>src/</code> layout keeps the importable package separate from tests, documentation, and project-level configuration.</p></div>
+<div class="architecture-panel"><div class="architecture-title">PROJECT STRUCTURE / FOLDERTREE V1</div><pre class="project-tree"><code>folderTree/
+├── docs/
+│   ├── examples/
+│   ├── output_examples/
+│   └── architecture.md
+├── sample_projects/
+│   ├── fastapi_project/
+│   ├── html_project/
+│   └── python_project/
+├── src/
+│   └── folderTree/
+│       ├── analyzers/
+│       │   ├── languages.py
+│       │   └── statistics.py
+│       ├── cli/
+│       │   ├── main.py
+│       │   └── parser.py
+│       ├── exporters/
+│       │   ├── markdown.py
+│       │   └── txt.py
+│       ├── generators/
+│       │   ├── documentation.py
+│       │   └── tree.py
+│       ├── models/
+│       │   ├── file.py
+│       │   ├── folder.py
+│       │   ├── metadata.py
+│       │   └── project.py
+│       ├── scanner/
+│       │   ├── ignore.py
+│       │   ├── metadata_collector.py
+│       │   └── scanner.py
+│       ├── utils/
+│       ├── __main__.py
+│       └── config.py
+├── tests/
+│   ├── test_cli.py
+│   ├── test_documentation.py
+│   ├── test_ignore.py
+│   ├── test_languages.py
+│   ├── test_scanner.py
+│   ├── test_statistics.py
+│   ├── test_tree.py
+│   └── ...
+├── CHANGELOG.md
+├── LICENSE
+├── pyproject.toml
+├── README.md
+└── requirements-dev.txt</code></pre></div>
+<div class="problem-grid">
+<article class="detail-card"><div class="card-number">CLI</div><h3>Command handling</h3><p><code>cli/main.py</code> executes commands; <code>cli/parser.py</code> parses arguments and options.</p></article>
+<article class="detail-card"><div class="card-number">SCAN</div><h3>Filesystem discovery</h3><p><code>scanner/</code> traverses directories, applies ignore rules, and collects metadata.</p></article>
+<article class="detail-card"><div class="card-number">MODEL</div><h3>Structured project data</h3><p><code>models/</code> represents files, folders, metadata, and the overall project.</p></article>
+<article class="detail-card"><div class="card-number">ANALYZE</div><h3>Project insights</h3><p><code>analyzers/</code> calculates statistics and extension-based language distribution.</p></article>
+<article class="detail-card"><div class="card-number">GENERATE</div><h3>Readable output</h3><p><code>generators/</code> builds the folder tree and complete documentation content.</p></article>
+<article class="detail-card"><div class="card-number">EXPORT</div><h3>Output formats</h3><p><code>exporters/</code> writes Markdown and plain-text documentation.</p></article>
+</div></section>
+
+<section class="project-section" id="quality"><div class="section-heading"><span class="section-index">08 / QUALITY & TESTING</span><h2>Verified through <span>automated tests.</span></h2></div><div class="problem-grid">
+<article class="detail-card"><div class="card-number">43 / 43</div><h3>Recorded V1 tests passed</h3><p>The documented pytest run collected 43 tests and completed with all 43 passing in 0.91 seconds.</p></article>
+<article class="detail-card"><div class="card-number">2 / 2</div><h3>Distribution artifacts validated</h3><p>The recorded Twine validation passed for the wheel and source distribution artifacts.</p></article>
+<article class="detail-card"><div class="card-number">TESTS</div><h3>Component-level verification</h3><p>Coverage areas include CLI behavior, parsing, scanning, ignore handling, models, statistics, language detection, tree generation, documentation, and both exporters.</p></article>
+</div><div class="architecture-panel"><div class="architecture-title">RUN TEST SUITE / TERMINAL</div><pre><code>python -m pytest -v</code></pre><p class="architecture-note">These figures describe the recorded V1 test and validation runs; they are not a guarantee that every possible environment or input has been tested.</p></div></section>
+
+<section class="project-section" id="setup"><div class="section-heading"><span class="section-index">09 / GET STARTED</span><h2>Install it. Scan a project. <span>Export the result.</span></h2></div><div class="overview-grid"><div class="section-copy">
+<p>FolderTree requires Python 3.11 or newer. After installation, its registered command-line entry point can be used from a terminal.</p>
+<h3>Install from pip</h3><pre><code>python -m pip install folderTree</code></pre>
+<h3>Scan the current directory</h3><pre><code>folderTree scan .</code></pre>
+<h3>Scan a specific project</h3><pre><code>folderTree scan sample_projects/python_project</code></pre>
+<h3>Export Markdown or TXT</h3><pre><code>folderTree scan . -o PROJECT_DOCUMENTATION.md
+folderTree scan . -o PROJECT_DOCUMENTATION.txt</code></pre>
+</div><aside class="highlight-panel"><div class="panel-label">DEVELOPMENT SETUP / WINDOWS POWERSHELL</div><h3>Work from source</h3><pre><code>git clone https://github.com/Nikk-hub-code/folderTree.git
+cd folderTree
+python -m venv test_venv
+.\test_venv\Scripts\Activate.ps1
+python -m pip install -e .
+python -m pip install -r requirements-dev.txt
+python -m pytest -v</code></pre><div class="panel-divider"></div><div class="panel-label">BUILD & VALIDATE</div><pre><code>python -m pip install build twine
+python -m build
+python -m twine check dist/*</code></pre></aside></div></section>
+
+<section class="project-section" id="engineering"><div class="section-heading"><span class="section-index">10 / ENGINEERING NOTES</span><h2>Practical decisions. <span>Clear boundaries.</span></h2></div><div class="problem-grid">
+<article class="detail-card"><div class="card-number">01 / DESIGN</div><h3>Separation of concerns</h3><p>Scanning, data modeling, analysis, generation, and exporting live in separate modules. This keeps responsibilities focused and supports independent testing.</p></article>
+<article class="detail-card"><div class="card-number">02 / PACKAGING</div><h3>src-based package layout</h3><p>The <code>src/</code> layout separates package source from tests and configuration. <code>pyproject.toml</code> centralizes package metadata and the CLI entry point.</p></article>
+<article class="detail-card"><div class="card-number">03 / ANALYSIS</div><h3>Extension-based language detection</h3><p>Language identification maps known file extensions. It provides a project overview, but does not inspect source contents or prove which languages are executed.</p></article>
+<article class="detail-card"><div class="card-number">04 / IGNORE</div><h3>Current matching scope</h3><p>V1 checks path names against configured patterns and supports hidden-path filtering through configuration. Full Git-ignore-compatible semantics are not claimed.</p></article>
+<article class="detail-card"><div class="card-number">05 / VALIDATION</div><h3>Input and export errors</h3><p>The application and tests account for invalid scan paths and unsupported output formats. Clear errors help users understand when a scan or export cannot proceed.</p></article>
+<article class="detail-card"><div class="card-number">06 / ROADMAP</div><h3>Potential extensions</h3><p>Future work could include JSON and HTML export, richer ignore rules, more language mappings, configuration files, performance improvements, and broader cross-platform testing.</p></article>
+</div><div class="highlight-panel"><div class="panel-label">V1 SCOPE</div><p>FolderTree currently focuses on directory scanning, metadata collection, project statistics, extension-based language detection, tree generation, Markdown/TXT documentation, CLI interaction, and configurable ignore handling. JSON/HTML export and Gitignore-compatible behavior are future possibilities.</p></div></section>
+
+<section class="project-outro"><div class="outro-kicker">END OF PROJECT MODULE / 04</div><h2>Make project structure <span>visible.</span></h2><p>FolderTree turns directory exploration into a repeatable developer workflow—one command at a time.</p><div class="project-actions"><a class="project-button primary" href="https://github.com/Nikk-hub-code/folderTree" target="_blank" rel="noopener noreferrer">VIEW ON GITHUB <span aria-hidden="true">↗</span></a><a class="project-button secondary" href="../index.html">BACK TO PORTFOLIO <span aria-hidden="true">←</span></a></div></section>
+</main>
+<footer class="project-footer"><span>KAUSHAL OS <span class="footer-version">v4.0</span></span><span>FOLDERTREE / PYTHON DEVELOPER TOOLING</span><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">BACK TO TOP ↑</a></footer>
+<script>(()=>{const p=document.getElementById('project-progress');if(!p)return;const u=()=>{const h=document.documentElement.scrollHeight-innerHeight;p.style.width=`${h>0?Math.min(100,Math.max(0,scrollY/h*100)):0}%`;};addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();})();</script>
+</body></html>
