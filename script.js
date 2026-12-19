@@ -645,7 +645,7 @@ status       - Real-time AI subsystem health
 scan         - Run full system diagnostic scan
 neural       - Neural network matrix info
 activate     - Trigger system overdrive state
-system       - Kaushal OS v3.0 telemetry
+system       - Kaushal OS v4.1 telemetry
 matrix       - Engage cyberpunk matrix rain
 matrix off   - Disengage matrix rain
 voice on     - Enable voice synthesis (Web Speech API)
@@ -781,7 +781,7 @@ scan:`
 ==========================================
 SYSTEM DIAGNOSTIC SCAN
 ==========================================
-[✓] AI Core Subsystem     : ONLINE (v4.0 - OK)
+[✓] AI Core Subsystem     : ONLINE (v4.1 - OK)
 [✓] Neural Engine         : CONNECTED (0.8ms)
 [✓] Deep Learning Stack   : READY (TensorFlow)
 [✓] Memory Banks          : 64% NOMINAL
@@ -829,7 +829,7 @@ SYSTEM LOAD    : OPTIMAL (18%)
 
 system:`
 ==========================================
-KAUSHAL OS v4.0 TELEMETRY
+KAUSHAL OS v4.1 TELEMETRY
 ==========================================
 Host       : kaushal-ai-station
 Kernel     : Kaushal-OS-Kernel-v3.0.4-LTS
