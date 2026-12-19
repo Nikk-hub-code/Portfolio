@@ -1516,11 +1516,14 @@ body::after {
 .section-header h2 {
     font-size: clamp(2.4rem, 4.5vw, 4.2rem);
     line-height: 1.1;
-    color: var(--secondary);
+    color: #ffffff;
     text-shadow: 0 0 25px rgba(0, 234, 255, 0.45);
     margin-bottom: 20px;
     letter-spacing: 4px;
-    animation: textPulse 5s ease-in-out infinite;
+}
+
+.section-header h2 span {
+    color: #00EAFF;
 }
 
 .section-header p {
@@ -1944,7 +1947,7 @@ body::after {
 .about-header h2 {
     font-size: clamp(2.4rem, 4.5vw, 4.2rem);
     line-height: 1.1;
-    color: #00EAFF;
+    color: #ffffff;
     letter-spacing: 5px;
     margin-bottom: 20px;
     text-shadow: 0 0 25px rgba(0, 255, 156, 0.25);
