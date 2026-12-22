@@ -1,12 +1,3 @@
-/* ================================================= */
-/* KAUSHAL OS v3.0 — CORE STYLESHEET               */
-/* Cyberpunk Neural Terminal & AI Portfolio System   */
-/* ================================================= */
-
-/* ========================= */
-/* CSS VARIABLES (THEME)     */
-/* ========================= */
-
 :root {
     --primary: var(--primary);
     --primary-rgb: 0, 255, 156;

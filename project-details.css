@@ -1,8 +1,3 @@
-/* =========================================================
-   KAUSHAL OS — PROJECT DETAIL PAGES
-   Shared visual system for all project case-study pages.
-   ========================================================= */
-
 .project-page {
     --pd-bg: var(--bg-dark);
     --pd-panel: var(--surface-soft);

@@ -1,7 +1,3 @@
-/* =========================================================
-   KAUSHAL OS — SHARED PRESET THEME CONTROLLER
-   Four curated themes shared by the homepage and project pages.
-   ========================================================= */
 (() => {
     "use strict";
 
