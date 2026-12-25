@@ -1,7 +1,7 @@
 (() => {
     "use strict";
 
-    const STORAGE_KEY = "kaushal-os-theme";
+    const STORAGE_KEY = "kaushal-portfolio-theme";
     const DEFAULT_THEME = "monochrome";
     const MOBILE_BREAKPOINT = 700;
     const THEMES = [
